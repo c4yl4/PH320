@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cleaning and analyzing our class survey of 29 York College students on work, sleep, coursework and mental health.">
+  <meta name="theme-color" content="#ffd9e8">
+  <title>Survey: Work and Mental Health | PH 320</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .table-wrap + h3, .limitations + h3, p + h3 { margin-top: 2rem; }
+    .page-main h3 + .table-wrap, .page-main h3 + .limitations { margin-top: 0.75rem; }
+    .table-wrap + .table-wrap { margin-top: 1rem; }
+    .table-wrap + p { margin-top: 1.25rem; }
+    th { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>PH 320 <span aria-hidden="true">·</span> Biostatistics</span>
+      </a>
+      <details class="menu">
+        <summary aria-label="Toggle navigation menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+          Menu
+        </summary>
+        <ul class="menu-links">
+          <li><a href="index.html#about">About Me</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="cross-sectional.html">Week 3: Cross-Sectional Study</a></li>
+          <li><a href="regression.html">Correlation Between Adult Smoking and Mental Distress</a></li>
+          <li><a href="ttest.html">T-Test: Writing Speed</a></li>
+          <li><a href="survey.html">Week 11: Our Survey Data</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <div class="hero">
+      <p class="eyebrow">Week 11 · Cleaning and analyzing our data</p>
+      <h1>Do Working Students Rate Their Mental Health Differently?</h1>
+      <p class="hero-description">Our class wrote a survey, collected 29 responses on campus, cleaned the typed answers, and ran every test the data could support.</p>
+      <ul class="study-tags" aria-label="Study details">
+        <li>29 students</li>
+        <li>Convenience sample</li>
+        <li>Independent-samples t-test</li>
+        <li>21 tests in total</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section id="methods">
+      <p class="eyebrow">The study</p>
+      <h2>What We Did</h2>
+      <p>Our class wrote a seven-question survey about financial impact, coursework hours, mental health, sleep, work, exercise and age. We collected 29 responses from people on campus on one afternoon. Four questions used buttons (two 0–10 scales and two Yes/No dropdowns), and all 29 of those answers were usable. The other three questions were typing boxes, and many of those answers had to be cleaned before we could run any tests.</p>
+    </section>
+
+    <section id="cleaning">
+      <p class="eyebrow">Before the test</p>
+      <h2>Cleaning the Data</h2>
+      <p class="section-intro">The original answers were kept, and the cleaned values went into a new column next to them so anyone can check the work.</p>
+      <div class="table-wrap" role="region" aria-label="Data cleaning rules" tabindex="0">
+        <table>
+          <caption>Thirteen coursework answers, twelve sleep answers and one age needed attention</caption>
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              <th scope="col">Rule</th>
+              <th scope="col">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A number with a word attached</td>
+              <td>Keep the number</td>
+              <td>“5 hours” → <strong>5</strong></td>
+            </tr>
+            <tr>
+              <td>A range</td>
+              <td>Use the midpoint</td>
+              <td>“4-5” → <strong>4.5</strong></td>
+            </tr>
+            <tr>
+              <td>A vague range</td>
+              <td>Remove the words, then use the midpoint</td>
+              <td>“Around 20-23ish hours” → <strong>21.5</strong></td>
+            </tr>
+            <tr>
+              <td>No number you can pin down</td>
+              <td>Leave blank and report it</td>
+              <td>“30 +” → <strong>blank</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>The prompt I would send an AI to clean it</h3>
+      <div class="limitations">
+        <p>Clean only the coursework hours, sleep hours and age columns, and don't change the other four. Keep each original and put the cleaned value in a new column next to it. (1) If a number has words attached (“5 hours”, “4 hrs”), keep the number. (2) If it is a range written with a dash or “to” (“5-7”, “6 to 7”), use the midpoint and don't round. (3) For a vague range (“Around 20-23ish hours”), remove the words, then use rule 2. (4) If there is no exact number (“30 +”), leave it blank. I expect 13 coursework, 12 sleep and 1 age answer to change. List every changed cell with its original text, cleaned value and the rule used, and tell me if your counts are different.</p>
+      </div>
+
+      <h3>Checking the three example prompts</h3>
+      <p>Only <strong>Prompt C</strong> described our data correctly. Prompt A said the mental health column had blanks, but it had none, and it missed the sleep ranges and the “30 +” age. Prompt B said some people answered “Maybe” to the work question, which was impossible with a Yes/No dropdown, and it left out the sleep column completely. Even Prompt C had a weak spot: “strip the words” would turn “30 +” into 30, so the prompt needs a rule for answers with no exact number.</p>
+    </section>
+
+    <section id="results">
+      <p class="eyebrow">The numbers</p>
+      <h2>My Result</h2>
+      <p class="section-intro">Before reading the results, I counted the “Yes” answers to “Do you work?” in the cleaned file and got 15, which matched the analysis. I also re-ran the test myself and got the same numbers.</p>
+      <div class="table-wrap" role="region" aria-label="Main t-test result" tabindex="0">
+        <table>
+          <caption>Independent-samples t-test · Do you work? (15 yes, 14 no) · mental health rating (0–10)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Group</th>
+              <th scope="col">Mean 1 (works)</th>
+              <th scope="col">Mean 2 (doesn't work)</th>
+              <th scope="col">Difference</th>
+              <th scope="col">p-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mental health rating</td>
+              <td><strong>5.20</strong></td>
+              <td><strong>7.00</strong></td>
+              <td><strong>−1.80</strong></td>
+              <td><strong>0.020</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Students who work rated their mental health lower than students who don't work.</p></li>
+        <li><p><strong>Size:</strong> Working students averaged 5.20 and non-working students averaged 7.00, a difference of 1.80 points on a 0–10 scale.</p></li>
+        <li><p><strong>Belief:</strong> p = 0.020, which is below .05, so the difference is statistically significant.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <p class="eyebrow">The takeaway</p>
+      <h2>In Plain Words</h2>
+      <div class="plain-words">
+        <p>In this sample, students with jobs rated their mental health about two points lower than students without jobs. This doesn't show that working causes worse mental health. For example, students under more financial pressure might be more likely to work and also more stressed.</p>
+      </div>
+    </section>
+
+    <section id="all-results">
+      <p class="eyebrow">Everything the survey could test</p>
+      <h2>All 21 Results</h2>
+      <p class="section-intro">The results are grouped by whether p came out below .05. For the t-tests, Group 1 is always the Yes group, so a negative difference means the Yes group scored lower. For the regressions, r shows how closely the two numbers track (−1 to +1), and b is how much the outcome changes per one-unit rise in the predictor.</p>
+
+      <h3>Significant results (p &lt; .05) · 6 tests</h3>
+      <div class="table-wrap" role="region" aria-label="Significant t-tests" tabindex="0">
+        <table>
+          <caption>t-tests</caption>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Group 1</th>
+              <th scope="col">Group 2</th>
+              <th scope="col">Difference</th>
+              <th scope="col">p-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Do students sleep less than the recommended 7 hours? (one-sample, n = 29)</td><td>5.95 (sample)</td><td>7.00 (benchmark)</td><td>−1.05</td><td><strong>&lt; .001</strong></td></tr>
+            <tr><td>Do working students rate their mental health differently? (15 vs. 14)</td><td>5.20 (works)</td><td>7.00 (doesn't)</td><td>−1.80</td><td><strong>0.020</strong></td></tr>
+            <tr><td>Do working students sleep less? (15 vs. 14)</td><td>5.47 (works)</td><td>6.46 (doesn't)</td><td>−1.00</td><td><strong>0.018</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Significant regressions" tabindex="0">
+        <table>
+          <caption>Regressions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Predictor → outcome</th>
+              <th scope="col">r</th>
+              <th scope="col">b</th>
+              <th scope="col">p-value</th>
+              <th scope="col">n</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Coursework → sleep</td><td>+0.38</td><td>0.0240</td><td><strong>0.043</strong></td><td>29</td></tr>
+            <tr><td>Financial impact → coursework</td><td>+0.38</td><td>2.0531</td><td><strong>0.039</strong></td><td>29</td></tr>
+            <tr><td>Age → mental health</td><td>+0.38</td><td>0.0799</td><td><strong>0.045</strong></td><td>28</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>A caution about the three significant regressions</h3>
+      <p>Each of them depends on one or two extreme answers. When I re-ran them without those people, none stayed significant: coursework → sleep went from p = .043 to .217 and financial impact → coursework from p = .039 to .273 (both without the 70- and 75-hour coursework answers), and age → mental health went from p = .045 to .353 (without the 63-year-old). That is why I chose the work and mental health t-test as my main result.</p>
+
+      <h3>Not significant (p ≥ .05) · 15 tests</h3>
+      <div class="table-wrap" role="region" aria-label="Non-significant t-tests" tabindex="0">
+        <table>
+          <caption>Independent-samples t-tests</caption>
+          <thead>
+            <tr>
+              <th scope="col">Groups · compared on</th>
+              <th scope="col">Yes</th>
+              <th scope="col">No</th>
+              <th scope="col">Difference</th>
+              <th scope="col">p-value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Works (15 vs. 14) · financial impact (0–10)</td><td>6.60</td><td>5.29</td><td>+1.31</td><td>0.312</td></tr>
+            <tr><td>Works (15 vs. 14) · coursework hours</td><td>16.17</td><td>17.89</td><td>−1.73</td><td>0.805</td></tr>
+            <tr><td>Works (14 vs. 14) · age</td><td>24.71</td><td>27.14</td><td>−2.43</td><td>0.540</td></tr>
+            <tr><td>Exercises (12 vs. 17) · financial impact (0–10)</td><td>4.92</td><td>6.71</td><td>−1.79</td><td>0.172</td></tr>
+            <tr><td>Exercises (12 vs. 17) · coursework hours</td><td>12.33</td><td>20.29</td><td>−7.96</td><td>0.257</td></tr>
+            <tr><td>Exercises (12 vs. 17) · mental health rating (0–10)</td><td>6.00</td><td>6.12</td><td>−0.12</td><td>0.887</td></tr>
+            <tr><td>Exercises (12 vs. 17) · sleep hours</td><td>6.00</td><td>5.91</td><td>+0.09</td><td>0.844</td></tr>
+            <tr><td>Exercises (12 vs. 16) · age</td><td>22.67</td><td>28.38</td><td>−5.71</td><td>0.147</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Non-significant regressions" tabindex="0">
+        <table>
+          <caption>Regressions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Predictor → outcome</th>
+              <th scope="col">r</th>
+              <th scope="col">b</th>
+              <th scope="col">p-value</th>
+              <th scope="col">n</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sleep → mental health</td><td>+0.06</td><td>0.1089</td><td>0.761</td><td>29</td></tr>
+            <tr><td>Coursework → mental health</td><td>−0.13</td><td>−0.0151</td><td>0.502</td><td>29</td></tr>
+            <tr><td>Financial impact → mental health</td><td>−0.21</td><td>−0.1327</td><td>0.266</td><td>29</td></tr>
+            <tr><td>Financial impact → sleep</td><td>−0.26</td><td>−0.0878</td><td>0.173</td><td>29</td></tr>
+            <tr><td>Age → sleep</td><td>−0.07</td><td>−0.0078</td><td>0.730</td><td>28</td></tr>
+            <tr><td>Age → coursework</td><td>+0.08</td><td>0.1487</td><td>0.679</td><td>28</td></tr>
+            <tr><td>Age → financial impact</td><td>−0.02</td><td>−0.0058</td><td>0.930</td><td>28</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Not finding a difference is a real result here. With 29 people and small groups, only fairly large differences would show up as significant.</p>
+    </section>
+
+    <section>
+      <p class="eyebrow">Looking ahead</p>
+      <h2>Limitations</h2>
+      <div class="limitations">
+        <p>The 29 people who answered were whoever was standing on campus one afternoon. This is a convenience sample, not York College as a whole, so the results may not apply to all students. The groups were small (15 and 14), which makes the estimates imprecise and real differences hard to detect. Some cleaned values are midpoints of ranges, so they are close estimates rather than exact answers. Next time I would use number-only answer boxes so fewer answers need cleaning, and I would add a question asked twice (such as weeknight and weekend sleep) so a paired t-test would be possible.</p>
+      </div>
+    </section>
+
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+  </main>
+
+  <footer class="site-footer">
+    <small>Public Health Student<br>PH 320 · Applied Biostatistics in Public Health</small>
+  </footer>
+</body>
+</html>
