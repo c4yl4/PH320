@@ -77,10 +77,8 @@ html {
 
 body {
   margin: 0;
-  /* pink gingham */
   background:
-    linear-gradient(90deg, rgba(255, 184, 210, 0.22) 50%, transparent 0) 0 0 / 40px 40px,
-    linear-gradient(rgba(255, 184, 210, 0.22) 50%, transparent 0) 0 0 / 40px 40px,
+    radial-gradient(circle at 1px 1px, rgba(214, 69, 127, 0.13) 1.2px, transparent 0) 0 0 / 22px 22px,
     var(--blush);
   color: var(--ink);
   font-family: var(--sans);
