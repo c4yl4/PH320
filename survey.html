@@ -14,7 +14,9 @@
     .table-wrap + p { margin-top: 1.25rem; }
     th { white-space: nowrap; }
     .page-main h3 + .sig-meta { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.85rem; }
-    .sig-meta + .writeups { margin-top: 0.75rem; }
+    .sig-meta + .writeups, .sig-vars + .writeups { margin-top: 0.75rem; }
+    .sig-meta + .sig-vars { display: inline-block; margin: 0.35rem 0 0; padding: 0.3rem 0.9rem; border-radius: 999px; background: var(--lilac); color: #5b3b8c; font-size: 0.88rem; }
+    .sig-vars strong { color: #5b3b8c; }
     .writeups + .sig-plain { margin-top: 1rem; }
     .sig-plain + .limitations { margin-top: 0.75rem; }
     .sig-plain + h3, .limitations + h3 { margin-top: 2.5rem; }
@@ -288,7 +290,8 @@
       <p class="sig-plain"><strong>In plain words:</strong> Students with jobs got about an hour less sleep per night than students without jobs. This shows the groups differ, not that working is the reason.</p>
 
       <h3>4. Do students with more coursework sleep less?</h3>
-      <p class="sig-meta">Regression · coursework hours predicting sleep hours · n = 29</p>
+      <p class="sig-meta">Regression · n = 29</p>
+      <p class="sig-vars"><strong>Predictor (x):</strong> coursework hours · <strong>Outcome (y):</strong> sleep hours</p>
       <ol class="writeups">
         <li><p><strong>Direction:</strong> Positive, which is the opposite of what the question expected. Students who reported more coursework hours tended to sleep slightly <em>more</em>.</p></li>
         <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 0.024, so each extra hour of coursework went with about 1.4 more minutes of sleep, or roughly 15 minutes for every 10 coursework hours.</p></li>
@@ -298,7 +301,8 @@
       <div class="limitations"><p><strong>Caution:</strong> This result depends on the two students who reported 70 and 75 coursework hours. Without them, p = .217 and the relationship is no longer significant.</p></div>
 
       <h3>5. Are students more affected by finances doing more coursework?</h3>
-      <p class="sig-meta">Regression · financial impact predicting coursework hours · n = 29</p>
+      <p class="sig-meta">Regression · n = 29</p>
+      <p class="sig-vars"><strong>Predictor (x):</strong> financial impact (0–10) · <strong>Outcome (y):</strong> coursework hours</p>
       <ol class="writeups">
         <li><p><strong>Direction:</strong> Positive. Students more affected by their financial situation tended to report more coursework hours.</p></li>
         <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 2.05, so each one-point rise in financial impact (0–10) went with about 2 more coursework hours.</p></li>
@@ -308,7 +312,8 @@
       <div class="limitations"><p><strong>Caution:</strong> This result also depends on the 70- and 75-hour answers, and both of those students rated financial impact 10. Without them, p = .273 and the relationship is no longer significant.</p></div>
 
       <h3>6. Does mental health rating change with age?</h3>
-      <p class="sig-meta">Regression · age predicting mental health rating · n = 28 (one age left blank)</p>
+      <p class="sig-meta">Regression · n = 28 (one age left blank)</p>
+      <p class="sig-vars"><strong>Predictor (x):</strong> age · <strong>Outcome (y):</strong> mental health rating (0–10)</p>
       <ol class="writeups">
         <li><p><strong>Direction:</strong> Positive. Older students tended to rate their mental health higher.</p></li>
         <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 0.08, so each extra year of age went with a 0.08-point higher rating, about 0.8 points per decade.</p></li>
