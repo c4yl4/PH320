@@ -13,6 +13,11 @@
     .table-wrap + .table-wrap { margin-top: 1rem; }
     .table-wrap + p { margin-top: 1.25rem; }
     th { white-space: nowrap; }
+    .page-main h3 + .sig-meta { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.85rem; }
+    .sig-meta + .writeups { margin-top: 0.75rem; }
+    .writeups + .sig-plain { margin-top: 1rem; }
+    .sig-plain + .limitations { margin-top: 0.75rem; }
+    .sig-plain + h3, .limitations + h3 { margin-top: 2.5rem; }
   </style>
 </head>
 <body>
@@ -248,6 +253,69 @@
         </table>
       </div>
       <p>Not finding a difference is a real result here. With 29 people and small groups, only fairly large differences would show up as significant.</p>
+    </section>
+
+    <section id="significant-writeups">
+      <p class="eyebrow">Reading the significant results</p>
+      <h2>Write-Ups for the Six Significant Results</h2>
+      <p class="section-intro">Each write-up uses the same three sentences (direction, size and belief), then one sentence in plain words with no causation. Results 1–3 are the strongest. Results 4–6 pass p &lt; .05, but each one depends on one or two extreme answers.</p>
+
+      <h3>1. Do York students sleep less than the recommended 7 hours?</h3>
+      <p class="sig-meta">One-sample t-test · sleep hours vs. 7 · n = 29</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Students in our sample slept less than the recommended 7 hours.</p></li>
+        <li><p><strong>Size:</strong> They averaged 5.95 hours a night, which is 1.05 hours (about an hour) below the benchmark.</p></li>
+        <li><p><strong>Belief:</strong> p &lt; .001, well below .05, so the difference is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> On average, the students we surveyed got about an hour less sleep than recommended. The test tells us they differ from the standard, not why.</p>
+
+      <h3>2. Do students who work rate their mental health differently?</h3>
+      <p class="sig-meta">Independent-samples t-test · works (15) vs. doesn't work (14)</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Students who work rated their mental health lower than students who don't work.</p></li>
+        <li><p><strong>Size:</strong> Working students averaged 5.20 and non-working students averaged 7.00, a difference of 1.80 points on a 0–10 scale.</p></li>
+        <li><p><strong>Belief:</strong> p = .020, below .05, so the difference is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> Students with jobs rated their mental health about two points lower than students without jobs. That doesn't mean working causes it, because something else, like financial pressure, could affect both.</p>
+
+      <h3>3. Do students who work sleep less?</h3>
+      <p class="sig-meta">Independent-samples t-test · works (15) vs. doesn't work (14)</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Students who work slept less than students who don't work.</p></li>
+        <li><p><strong>Size:</strong> Working students averaged 5.47 hours and non-working students averaged 6.46 hours, a difference of about 1 hour a night.</p></li>
+        <li><p><strong>Belief:</strong> p = .018, below .05, so the difference is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> Students with jobs got about an hour less sleep per night than students without jobs. This shows the groups differ, not that working is the reason.</p>
+
+      <h3>4. Do students with more coursework sleep less?</h3>
+      <p class="sig-meta">Regression · coursework hours predicting sleep hours · n = 29</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Positive, which is the opposite of what the question expected. Students who reported more coursework hours tended to sleep slightly <em>more</em>.</p></li>
+        <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 0.024, so each extra hour of coursework went with about 1.4 more minutes of sleep, or roughly 15 minutes for every 10 coursework hours.</p></li>
+        <li><p><strong>Belief:</strong> p = .043, below .05, so the association is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> In this sample, more coursework went along with a little more sleep, not less. One doesn't drive the other.</p>
+      <div class="limitations"><p><strong>Caution:</strong> This result depends on the two students who reported 70 and 75 coursework hours. Without them, p = .217 and the relationship is no longer significant.</p></div>
+
+      <h3>5. Are students more affected by finances doing more coursework?</h3>
+      <p class="sig-meta">Regression · financial impact predicting coursework hours · n = 29</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Positive. Students more affected by their financial situation tended to report more coursework hours.</p></li>
+        <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 2.05, so each one-point rise in financial impact (0–10) went with about 2 more coursework hours.</p></li>
+        <li><p><strong>Belief:</strong> p = .039, below .05, so the association is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> Students who said finances affected them more also reported more coursework hours, but that doesn't mean money worries cause more coursework.</p>
+      <div class="limitations"><p><strong>Caution:</strong> This result also depends on the 70- and 75-hour answers, and both of those students rated financial impact 10. Without them, p = .273 and the relationship is no longer significant.</p></div>
+
+      <h3>6. Does mental health rating change with age?</h3>
+      <p class="sig-meta">Regression · age predicting mental health rating · n = 28 (one age left blank)</p>
+      <ol class="writeups">
+        <li><p><strong>Direction:</strong> Positive. Older students tended to rate their mental health higher.</p></li>
+        <li><p><strong>Size:</strong> r = +0.38, a moderate relationship. b = 0.08, so each extra year of age went with a 0.08-point higher rating, about 0.8 points per decade.</p></li>
+        <li><p><strong>Belief:</strong> p = .045, below .05, so the association is statistically significant.</p></li>
+      </ol>
+      <p class="sig-plain"><strong>In plain words:</strong> In this sample, older students rated their mental health a little higher, but getting older isn't shown to be the reason.</p>
+      <div class="limitations"><p><strong>Caution:</strong> This result depends heavily on one 63-year-old who rated their mental health 10. Without that person, p = .353 and the relationship is no longer significant.</p></div>
     </section>
 
     <section>
