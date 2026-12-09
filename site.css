@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
-   PH 320 portfolio — "Rose garden" theme
-   Blush paper, rose + berry, a touch of lilac, scalloped edges.
+   PH 320 portfolio — professional rose theme
+   Warm off-white paper, deep rose + berry accents, clean lines.
    Fonts are self-hosted from /fonts (Lora + Poppins, SIL OFL 1.1).
    ------------------------------------------------------------------ */
 
@@ -44,24 +44,24 @@
 :root {
   color-scheme: light;
 
-  --blush: #fff3f7;
-  --petal: #ffd9e8;
-  --bubblegum: #ffb8d2;
-  --rose: #d6457f;
-  --berry: #8c2457;
-  --lilac: #eadcfb;
-  --lilac-deep: #8a63c4;
-  --ink: #4a2a3c;
-  --muted: #84607a;
-  --line: #f6d3e2;
+  --blush: #faf6f7;
+  --petal: #f4e6ec;
+  --bubblegum: #dcb3c4;
+  --rose: #a3335f;
+  --berry: #6b1f42;
+  --lilac: #eee8f4;
+  --lilac-deep: #6b4fa0;
+  --ink: #2b2026;
+  --muted: #6e5a65;
+  --line: #ebdde3;
   --white: #fff;
 
   --sans: "Poppins", "Helvetica Neue", Arial, sans-serif;
   --serif: "Lora", Georgia, "Times New Roman", serif;
 
   --measure: 66ch;
-  --radius: 1.25rem;
-  --soft-shadow: 0 14px 34px rgba(214, 69, 127, 0.12);
+  --radius: 0.6rem;
+  --soft-shadow: 0 1px 2px rgba(43, 32, 38, 0.05), 0 8px 24px rgba(43, 32, 38, 0.06);
 }
 
 *,
@@ -77,13 +77,11 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(214, 69, 127, 0.13) 1.2px, transparent 0) 0 0 / 22px 22px,
-    var(--blush);
+  background: var(--blush);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -111,23 +109,12 @@ summary:focus-visible,
   color: var(--berry);
 }
 
-/* ---------- Header with scalloped edge ---------- */
+/* ---------- Header ---------- */
 
 .site-header {
   position: relative;
-  padding-bottom: 22px;
-  background:
-    radial-gradient(ellipse at 88% 18%, rgba(234, 220, 251, 0.95), transparent 42%),
-    radial-gradient(ellipse at 8% 100%, rgba(255, 255, 255, 0.7), transparent 40%),
-    linear-gradient(170deg, #ffd3e4 0%, #ffc4da 60%, #ffb8d2 100%);
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px 0;
-  height: 22px;
-  background: radial-gradient(circle at 16px 0, transparent 15px, var(--blush) 15.5px) 0 0 / 32px 22px repeat-x;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #f7e9ef 0%, #f3e1e9 100%);
 }
 
 .nav-bar,
@@ -161,9 +148,8 @@ summary:focus-visible,
   width: 2.4rem;
   aspect-ratio: 1;
   place-items: center;
-  border-radius: 50%;
-  background: var(--rose);
-  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--bubblegum);
+  border-radius: 0.45rem;
+  background: var(--berry);
   color: var(--white);
   font-size: 0.75rem;
   font-weight: 700;
@@ -179,9 +165,9 @@ summary:focus-visible,
   align-items: center;
   gap: 0.6rem;
   padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 4px 14px rgba(214, 69, 127, 0.15);
+  border: 1px solid var(--bubblegum);
+  border-radius: 0.5rem;
+  background: var(--white);
   color: var(--berry);
   cursor: pointer;
   font-size: 0.88rem;
@@ -192,7 +178,8 @@ summary:focus-visible,
 
 .menu summary:hover,
 .menu[open] summary {
-  background: var(--rose);
+  background: var(--berry);
+  border-color: var(--berry);
   color: var(--white);
 }
 
@@ -239,8 +226,8 @@ summary:focus-visible,
   max-width: min(340px, calc(100vw - 1.5rem));
   margin: 0;
   padding: 0.5rem;
-  border: 2px solid var(--petal);
-  border-radius: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--white);
   box-shadow: var(--soft-shadow);
   list-style: none;
@@ -261,7 +248,7 @@ summary:focus-visible,
 .menu-links a {
   display: block;
   padding: 0.55rem 0.85rem;
-  border-radius: 0.75rem;
+  border-radius: 0.4rem;
   color: var(--ink);
   font-size: 0.9rem;
   line-height: 1.4;
@@ -300,7 +287,6 @@ h3 {
 h1,
 h2 {
   font-family: var(--serif);
-  font-style: italic;
   font-weight: 600;
 }
 
@@ -328,31 +314,17 @@ p {
   gap: 0.45rem;
   margin: 0 0 0.85rem;
   color: var(--rose);
-  font-size: 0.88rem;
+  font-size: 0.75rem;
   font-weight: 600;
-}
-
-.eyebrow::before {
-  content: "\2665";
-  color: var(--bubblegum);
-  font-size: 0.95em;
-}
-
-.site-header .eyebrow {
-  padding: 0.25rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.site-header .eyebrow::before {
-  color: var(--rose);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .hero-description,
 .meta {
   max-width: 54ch;
   margin-bottom: 0;
-  color: #7a4a63;
+  color: var(--muted);
   font-size: clamp(1.02rem, 2vw, 1.15rem);
   line-height: 1.7;
 }
@@ -373,14 +345,15 @@ p {
 
 .study-tags li {
   padding: 0.3rem 0.85rem;
-  border-radius: 999px;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
   background: var(--white);
   color: var(--berry);
   font-size: 0.82rem;
   font-weight: 500;
 }
 
-/* initials in a scalloped badge */
+/* initials / photo badge */
 .initials-circle {
   position: relative;
   display: grid;
@@ -390,33 +363,11 @@ p {
   place-items: center;
   border-radius: 50%;
   background: var(--rose);
-  box-shadow: 0 0 0 6px var(--white), 0 0 0 9px var(--bubblegum), 0 18px 40px rgba(214, 69, 127, 0.3);
+  box-shadow: 0 0 0 5px var(--white), 0 12px 30px rgba(43, 32, 38, 0.15);
   color: var(--white);
   font-family: var(--serif);
   font-size: 3.2rem;
-  font-style: italic;
   font-weight: 600;
-}
-
-.initials-circle::before,
-.initials-circle::after {
-  position: absolute;
-  color: var(--lilac-deep);
-  content: "\2726";
-  line-height: 1;
-}
-
-.initials-circle::before {
-  top: -0.9rem;
-  right: -0.6rem;
-  font-size: 1.6rem;
-}
-
-.initials-circle::after {
-  bottom: 0.2rem;
-  left: -1.3rem;
-  color: var(--rose);
-  font-size: 1rem;
 }
 
 /* photo version of the badge */
@@ -439,7 +390,8 @@ p {
 .page-main {
   margin-block: clamp(1.5rem, 5vw, 3rem) 3.5rem;
   padding: clamp(1.5rem, 5vw, 3.25rem);
-  border-radius: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
   background: var(--white);
   box-shadow: var(--soft-shadow);
 }
@@ -448,7 +400,7 @@ p {
 .article-section + .article-section {
   margin-top: 3rem;
   padding-top: 2.75rem;
-  border-top: 2px dotted var(--bubblegum);
+  border-top: 1px solid var(--line);
 }
 
 .page-main h2 {
@@ -499,21 +451,12 @@ p {
 
 .skill {
   padding: 0.45rem 1.05rem;
-  border-radius: 999px;
-  background: var(--petal);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--blush);
   color: var(--berry);
   font-size: 0.9rem;
   font-weight: 500;
-}
-
-.skill:nth-child(3n + 2) {
-  background: var(--lilac);
-  color: #5b3b8c;
-}
-
-.skill:nth-child(3n) {
-  background: #ffe3d6;
-  color: #9a3f2c;
 }
 
 /* portfolio */
@@ -525,20 +468,25 @@ p {
 
 .portfolio-card {
   position: relative;
-  padding: 1.25rem 1.3rem 1.35rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rose);
   border-radius: var(--radius);
-  background: linear-gradient(150deg, var(--blush), #fde7f0);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  background: var(--white);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .portfolio-card:has(a):hover {
-  transform: translateY(-3px);
+  border-color: var(--bubblegum);
+  border-top-color: var(--berry);
   box-shadow: var(--soft-shadow);
 }
 
-.portfolio-card h3::before {
-  content: "\2726  ";
+.portfolio-card h3 {
   color: var(--rose);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .portfolio-card p {
@@ -550,8 +498,7 @@ p {
 .portfolio-card a {
   color: var(--ink);
   font-weight: 500;
-  text-decoration-color: var(--bubblegum);
-  text-decoration-thickness: 2px;
+  text-decoration: none;
 }
 
 .portfolio-card a:hover {
@@ -565,17 +512,13 @@ p {
 }
 
 .portfolio-card:not(:has(a)) {
-  border: 2px dashed var(--line);
+  border: 1px dashed var(--line);
   background: transparent;
   color: var(--muted);
 }
 
 .portfolio-card:not(:has(a)) h3 {
   color: var(--muted);
-}
-
-.portfolio-card:not(:has(a)) h3::before {
-  color: var(--bubblegum);
 }
 
 .portfolio-card:not(:has(a)) p {
@@ -601,7 +544,7 @@ p {
 
 .table-wrap {
   overflow-x: auto;
-  border: 2px solid var(--petal);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   -webkit-overflow-scrolling: touch;
 }
@@ -630,7 +573,8 @@ td {
 }
 
 th {
-  background: var(--petal);
+  background: var(--blush);
+  border-bottom: 1px solid var(--line);
   color: var(--berry);
   font-size: 0.82rem;
   font-weight: 600;
@@ -667,6 +611,7 @@ td strong {
   position: relative;
   max-width: calc(var(--measure) + 4rem);
   padding: 1rem 1.25rem 1rem 3.9rem;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--blush);
   counter-increment: result;
@@ -700,12 +645,12 @@ td strong {
   max-width: calc(var(--measure) + 3rem);
   margin: 1.4rem 0 0;
   padding: 1.4rem 1.6rem;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--petal), var(--lilac));
+  border-left: 4px solid var(--rose);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--blush);
   color: var(--berry);
   font-family: var(--serif);
-  font-size: 1.15rem;
-  font-style: italic;
+  font-size: 1.12rem;
   line-height: 1.65;
 }
 
@@ -717,8 +662,9 @@ td strong {
 .limitations {
   max-width: calc(var(--measure) + 3rem);
   padding: 1.25rem 1.5rem;
-  border: 2px dashed var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--blush);
   color: var(--muted);
 }
 
@@ -728,7 +674,7 @@ td strong {
   height: auto;
   margin: 1.5rem 0;
   padding: 0.5rem;
-  border: 2px solid var(--petal);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--white);
 }
@@ -739,8 +685,8 @@ td strong {
   gap: 0.45rem;
   margin-top: 2.75rem;
   padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  background: var(--rose);
+  border-radius: 0.5rem;
+  background: var(--berry);
   color: var(--white);
   font-size: 0.92rem;
   font-weight: 600;
@@ -749,7 +695,7 @@ td strong {
 }
 
 .back-link:hover {
-  background: var(--berry);
+  background: var(--rose);
   color: var(--white);
 }
 
@@ -765,11 +711,6 @@ td strong {
   display: block;
   font-size: 0.85rem;
   line-height: 1.8;
-}
-
-.site-footer small:first-child::before {
-  content: "\2665  ";
-  color: var(--bubblegum);
 }
 
 /* ---------- Responsive ---------- */
@@ -792,11 +733,7 @@ td strong {
     width: 6rem;
     flex-basis: 6rem;
     font-size: 2rem;
-    box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--bubblegum), 0 12px 26px rgba(214, 69, 127, 0.28);
-  }
-
-  .initials-circle::after {
-    display: none;
+    box-shadow: 0 0 0 4px var(--white), 0 10px 24px rgba(43, 32, 38, 0.14);
   }
 
   .portrait {
@@ -805,7 +742,7 @@ td strong {
   }
 
   .page-main {
-    border-radius: 1.5rem;
+    border-radius: 0.75rem;
   }
 }
 
