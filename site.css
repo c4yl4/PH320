@@ -699,6 +699,85 @@ td strong {
   color: var(--white);
 }
 
+/* ---------- LinkedIn posts ---------- */
+
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.5rem 1.4rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rose);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.post-card:hover {
+  border-color: var(--bubblegum);
+  border-top-color: var(--berry);
+  box-shadow: var(--soft-shadow);
+}
+
+.page-main .post-date {
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.page-main .post-card h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.post-hook {
+  flex: 1;
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--bubblegum);
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--blush);
+  color: var(--berry);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.post-hook p {
+  margin: 0;
+}
+
+.post-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.post-card:hover .post-link {
+  color: var(--berry);
+  text-decoration: underline;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
