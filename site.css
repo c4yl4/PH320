@@ -473,7 +473,7 @@ p {
   border-top: 3px solid var(--rose);
   border-radius: var(--radius);
   background: var(--white);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 220ms ease;
 }
 
 .portfolio-card:has(a):hover {
@@ -716,7 +716,7 @@ td strong {
   border-top: 3px solid var(--rose);
   border-radius: var(--radius);
   background: var(--white);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 220ms ease;
 }
 
 .post-card:hover {
@@ -828,6 +828,152 @@ td strong {
 @media (max-width: 420px) {
   .brand > span:last-child {
     font-size: 0.85rem;
+  }
+}
+
+/* ---------- Motion ----------
+   1. Pages cross-fade into each other; the top bar stays put.
+   2. Each page header arrives in a short sequence on load.
+   3. Sections rise into view as you scroll (motion.js adds .in-view),
+      with cards, skills and numbered steps arriving one after another.
+   4. Things you can click respond when you point at them.
+   Nothing here runs when reduced motion is requested. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .nav-bar {
+    view-transition-name: site-nav;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 170ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 320ms ease-out both;
+  }
+
+  .hero > *,
+  .hero-copy > * {
+    animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero > :nth-child(2),
+  .hero-copy > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .hero > :nth-child(3),
+  .hero-copy > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .hero > :nth-child(n + 4),
+  .hero-copy > :nth-child(n + 4) {
+    animation-delay: 270ms;
+  }
+
+  .portrait {
+    animation: portrait-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+  }
+
+  .portfolio-card:has(a):hover,
+  .post-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .back-link > span,
+  .post-link > span {
+    display: inline-block;
+    transition: transform 220ms ease;
+  }
+
+  .back-link:hover > span {
+    transform: translateX(-4px);
+  }
+
+  .post-card:hover .post-link > span {
+    transform: translate(3px, -3px);
+  }
+
+  .menu-links a {
+    transition: background-color 150ms ease, color 150ms ease, padding-left 200ms ease;
+  }
+
+  .menu-links a:hover {
+    padding-left: 1.1rem;
+  }
+}
+
+@keyframes page-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+/* Scroll reveals. The hidden state only exists once motion.js has run,
+   so the page is fully visible if the script never loads. */
+.motion-ready .page-main > section,
+.motion-ready .page-main > article,
+.motion-ready .page-main > .back-link {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 650ms ease,
+    translate 800ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 150ms ease;
+}
+
+.motion-ready .page-main > .in-view {
+  opacity: 1;
+  translate: none;
+}
+
+.motion-ready .page-main > * :is(.portfolio-card, .post-card, .writeups > li, .skill) {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 550ms ease,
+    translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 220ms ease;
+  transition-delay: calc(var(--i, 0) * 75ms + 150ms);
+}
+
+.motion-ready .page-main > .in-view :is(.portfolio-card, .post-card, .writeups > li, .skill) {
+  opacity: 1;
+  translate: none;
+}
+
+.motion-ready .page-main > .settled :is(.portfolio-card, .post-card, .writeups > li, .skill) {
+  transition-delay: 0s;
+}
+
+@media print {
+  .motion-ready .page-main *,
+  .motion-ready .page-main > * {
+    opacity: 1 !important;
+    translate: none !important;
   }
 }
 
