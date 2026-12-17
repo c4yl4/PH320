@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A memo to the York College Counseling Center about our class's pilot survey of 29 students on work, sleep and mental health.">
+  <meta name="theme-color" content="#f7e9ef">
+  <title>Final Memo | Cayla Jordan</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .email {
+      max-width: calc(var(--measure) + 5rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+    }
+    .email-top {
+      padding: 1.5rem 1.75rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--blush);
+    }
+    .email-subject {
+      margin: 0 0 1rem;
+      color: var(--berry);
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .email-sender {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      gap: 0 0.85rem;
+      align-items: start;
+    }
+    .email-avatar {
+      display: grid;
+      width: 2.6rem;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--rose);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .email-fields { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+    .email-fields div + div { margin-top: 0.1rem; }
+    .email-fields dt { display: inline; color: var(--muted); }
+    .email-fields dd { display: inline; margin: 0 0 0 0.3rem; color: var(--ink); }
+    .email-fields .addr { color: var(--muted); }
+    .email-body { padding: 1.75rem; }
+    .email-body p, .email-body li { max-width: var(--measure); }
+    .email-body p { margin: 0; }
+    .email-body p + p, .email-body p + ul, .email-body ul + p,
+    .email-body h2 + p, .email-body h2 + ul, .email-body blockquote + p { margin-top: 0.9rem; }
+    .email-body h2 {
+      margin: 1.9rem 0 0;
+      color: var(--berry);
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+    .email-body ul { margin: 0; padding-left: 1.2rem; }
+    .email-body li { margin-bottom: 0.65rem; }
+    .email-body li:last-child { margin-bottom: 0; }
+    .email-body blockquote {
+      max-width: var(--measure);
+      margin: 0.9rem 0 0;
+      padding: 0.15rem 0 0.15rem 1rem;
+      border-left: 3px solid var(--bubblegum);
+      color: var(--berry);
+      font-style: italic;
+    }
+    .email-body blockquote p { margin: 0; }
+    .signature { margin-top: 1.9rem; }
+    .signature p + p { margin-top: 0.15rem; }
+    .signature .sig-rule {
+      width: 3rem;
+      margin: 0.9rem 0 0.75rem;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .signature .sig-small { color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .email-top, .email-body { padding: 1.25rem; }
+      .email-subject { font-size: 1.25rem; }
+      .email-sender { grid-template-columns: 1fr; }
+      .email-avatar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">PH</span>
+        <span>PH 320 <span aria-hidden="true">·</span> Biostatistics</span>
+      </a>
+      <details class="menu">
+        <summary aria-label="Toggle navigation menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+          Menu
+        </summary>
+        <ul class="menu-links">
+          <li><a href="index.html#about">About Me</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="cross-sectional.html">Week 3: Cross-Sectional Study</a></li>
+          <li><a href="regression.html">Correlation Between Adult Smoking and Mental Distress</a></li>
+          <li><a href="ttest.html">T-Test: Writing Speed</a></li>
+          <li><a href="survey.html">Week 11: Our Survey Data</a></li>
+          <li><a href="linkedin.html">LinkedIn Posts</a></li>
+          <li><a href="memo.html">Final Memo</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <div class="hero">
+      <p class="eyebrow">Final memo</p>
+      <h1>Memo to the Counseling Center</h1>
+      <p class="hero-description">An email to the York College Counseling Center about what our class’s pilot survey found, what it does not show, and what might be worth doing.</p>
+      <ul class="study-tags" aria-label="Memo details">
+        <li>Pilot survey</li>
+        <li>29 students</li>
+        <li>December 2026</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <article class="email" aria-label="Memo written as an email">
+      <div class="email-top">
+        <p class="email-subject">Pilot survey of 29 York students on work, sleep and mental health</p>
+        <div class="email-sender">
+          <span class="email-avatar" aria-hidden="true">CJ</span>
+          <dl class="email-fields">
+            <div><dt>From:</dt><dd>Cayla Jordan <span class="addr">&lt;cayla.jordan04@gmail.com&gt;</span></dd></div>
+            <div><dt>To:</dt><dd>York College Counseling Center <span class="addr">&lt;counseling@york.cuny.edu&gt;</span></dd></div>
+            <div><dt>Date:</dt><dd>December 2026</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="email-body">
+        <p>Dear Counseling Center staff,</p>
+        <p>I am a public health student at York, and this semester my biostatistics class ran a small survey of students about mental health. Your office talks with students about exactly this, so I wanted to share one result: the students in our survey who work while attending college rated their mental health lower, and reported less sleep, than the students who do not work.</p>
+        <blockquote>
+          <p>This was a pilot survey. It does not show that every York student is affected. It is a first look that suggests something may be worth examining properly.</p>
+        </blockquote>
+
+        <h2>What we did and why</h2>
+        <p>Our class set out to answer one question: what is related to York students’ mental health? In November we wrote a seven-question survey together. It asked whether students work while attending college and whether they exercise 30 minutes at least five days a week (both yes or no), plus a 0–10 rating of their own mental health, a 0–10 rating of the financial impact of their situation, hours of sleep, hours spent on coursework, and age. That afternoon we went out on campus with a QR code to one anonymous, voluntary form that took about two minutes. Twenty-nine students answered.</p>
+
+        <h2>What we found</h2>
+        <p>Of the 29 students who answered, 15 said they work while attending college and 14 said they do not.</p>
+        <p><strong>Mental health.</strong> On a scale from 0 to 10, the 15 working students rated their mental health 5.2 on average. The 14 students who do not work averaged 7.0, a gap of 1.8 points. Put in counts, 12 of the 15 working students rated their mental health 5 or lower, compared with 3 of the 14 students who do not work.</p>
+        <p>Some gap will always appear by chance, so we checked how often a gap this large would show up if working and non-working students actually rated their mental health the same: about 2 times in 100 (in statistics terms, p = .02). That is bigger than chance usually produces. It is enough to be worth a closer look, not enough to be sure.</p>
+        <p><strong>Sleep.</strong> The working students averaged about 5.5 hours of sleep a night, compared with about 6.5 hours for students who do not work, roughly one hour less. Thirteen of the 15 working students reported under 7 hours, compared with 7 of the 14 who do not work. A gap this size would also turn up by chance only about 2 times in 100 (p = .018). Across all 29 students, sleep averaged just under 6 hours (5.95), and 20 of the 29 reported less than the 7 hours recommended for adults.</p>
+        <p><strong>In plain words:</strong> in this group of 29 students, having a job went along with lower mental health ratings and less sleep. We can say the two groups differed. We cannot say why.</p>
+
+        <h2>What it does not show</h2>
+        <p>This is the most important part of this memo, and it is why we call this a pilot survey.</p>
+        <ul>
+          <li><strong>It is not a sample of York College.</strong> The 29 people were whoever was on campus that afternoon and willing to stop, a convenience sample. Students who take only evening or online classes, or who had to leave for work, had little chance of being asked, and they may be exactly the students this question is about.</li>
+          <li><strong>Everyone was asked once, so we cannot say why the groups differed.</strong> One snapshot cannot tell us which came first. Students under more pressure may be more likely to take jobs, or working students may differ in ways we did not measure, such as money, family responsibilities, commute or course load. Working students did score higher on the financial impact question (6.6 compared with 5.3 out of 10), though a gap that size could easily appear by chance (p = .31). Work rarely comes alone.</li>
+          <li><strong>The measures were simple.</strong> Mental health was a single self-rating from 0 to 10, not a clinical screening tool. “Do you work?” was yes or no, so a student working 5 hours a week and a student working 40 are in the same group.</li>
+          <li><strong>Some answers had to be cleaned.</strong> Three questions were open typing boxes. Thirteen coursework answers and twelve sleep answers were written as ranges or with words attached, such as “5 hours” or “6 to 7.” We kept the number and used the midpoint of each range, so “4-5” became 4.5. One age (“30 +”) had no exact number and was left blank. The work and mental health questions used buttons and needed no cleaning, so the mental health result does not rest on these decisions. The sleep result partly does.</li>
+          <li><strong>We ran many comparisons.</strong> The class tested 21 pairs of questions, and at the usual cutoff about 1 test in 20 can look meaningful by chance alone. Three other results that passed the cutoff each rested on one or two unusual answers, so I have left them out.</li>
+        </ul>
+
+        <h2>What might be worth doing</h2>
+        <p>These suggestions are sized to a pilot survey: low-cost steps that a plausible concern justifies.</p>
+        <ul>
+          <li><strong>Ask the question in information you already collect.</strong> If the Center uses an intake form or a student survey, adding one question, “Do you work while attending college? About how many hours a week?”, would show over time whether working students come to the Center with different concerns.</li>
+          <li><strong>Make sure working students know when you are open.</strong> The Center is open until 7 PM Monday through Thursday. A line in outreach aimed at students with jobs, such as “open evenings, Monday to Thursday,” costs little.</li>
+          <li><strong>Include sleep in existing messaging.</strong> Most students we asked reported under 7 hours. Sleep is an everyday topic that can open a conversation about stress.</li>
+          <li><strong>Talk it over.</strong> Our full results are on my portfolio, and I would be glad to walk through them at a staff meeting if that would be useful.</li>
+        </ul>
+        <p>None of these is a policy change, and none depends on our survey being right about all York students.</p>
+
+        <h2>What we would need to know to say more</h2>
+        <ul>
+          <li><strong>More students, chosen more fairly.</strong> Mental health ratings in our group were spread out by about 2 points. To have a good chance (4 in 5) of detecting a 1-point gap between working and non-working students, a proper survey would need roughly 60 to 65 students in each group, about 130 in all. A half-point gap would take closer to 250 per group. It should reach students fairly, for example through an invitation to a random sample of enrolled students, including evening, weekend and online students.</li>
+          <li><strong>Better questions.</strong> Ask hours worked per week as a number, and when students work. Use dropdown menus for sleep and coursework hours so nobody types a range. Use an established short mental health screening scale, such as the four-question PHQ-4, instead of a single 0–10 rating.</li>
+          <li><strong>The other things that might go along with both.</strong> Measure finances, family and caregiving responsibilities, commute time and credits taken, so an analysis can check whether working students differ only in having a job.</li>
+          <li><strong>More than one point in time.</strong> Asking the same students at the start of the semester and again at finals would show whether changes in work hours go along with changes in mental health and sleep. That is still not proof, but it is much stronger than one snapshot.</li>
+          <li><strong>Proper approval.</strong> A real study would need review by CUNY’s Institutional Review Board, which our class exercise did not go through.</li>
+        </ul>
+        <p>Thank you for reading. In a small first look, students with jobs reported lower mental health ratings and less sleep than students without them. That is not proof, but it is a fair question to put to better data, and the Counseling Center is well placed to start asking it.</p>
+
+        <div class="signature">
+          <p>Sincerely,</p>
+          <p><strong>Cayla Jordan</strong></p>
+          <hr class="sig-rule">
+          <p class="sig-small">Public Health student, York College, CUNY</p>
+          <p class="sig-small"><a href="mailto:cayla.jordan04@gmail.com">cayla.jordan04@gmail.com</a></p>
+          <p class="sig-small">Full survey results: <a href="survey.html">Week 11: Our Survey Data</a></p>
+        </div>
+      </div>
+    </article>
+
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+  </main>
+
+  <footer class="site-footer">
+    <small>Public Health Student<br>PH 320 · Applied Biostatistics in Public Health</small>
+  </footer>
+</body>
+</html>
