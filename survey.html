@@ -38,7 +38,8 @@
           <li><a href="index.html#about">About Me</a></li>
           <li><a href="index.html#skills">Skills</a></li>
           <li><a href="index.html#portfolio">Portfolio</a></li>
-          <li><a href="cross-sectional.html">Week 3: Cross-Sectional Study</a></li>
+          <li><a href="cross-sectional-study.html">Week 3: Cross-Sectional Study</a></li>
+          <li><a href="cross-sectional.html">What Cross-Sectional Data Can and Cannot Tell You</a></li>
           <li><a href="regression.html">Correlation Between Adult Smoking and Mental Distress</a></li>
           <li><a href="ttest.html">T-Test: Writing Speed</a></li>
           <li><a href="survey.html">Week 11: Our Survey Data</a></li>
@@ -121,6 +122,7 @@
       <p class="eyebrow">The numbers</p>
       <h2>My Result</h2>
       <p class="section-intro">Before reading the results, I counted the “Yes” answers to “Do you work?” in the cleaned file and got 15, which matched the analysis. I also re-ran the test myself and got the same numbers.</p>
+      <p>I used an independent-samples t-test because I was comparing the average mental health rating (0–10) of two separate groups, students who work and students who don't, and no one was in both groups.</p>
       <div class="table-wrap" role="region" aria-label="Main t-test result" tabindex="0">
         <table>
           <caption>Independent-samples t-test · Do you work? (15 yes, 14 no) · mental health rating (0–10)</caption>
@@ -156,7 +158,7 @@
       <p class="eyebrow">The takeaway</p>
       <h2>In Plain Words</h2>
       <div class="plain-words">
-        <p>In this sample, students with jobs rated their mental health about two points lower than students without jobs. This doesn't show that working causes worse mental health. For example, students under more financial pressure might be more likely to work and also more stressed.</p>
+        <p>In this sample, students with jobs rated their mental health about two points lower than students without jobs. This doesn't show that working is the reason for the lower ratings. For example, students under more financial pressure might be more likely to work and also more stressed.</p>
       </div>
     </section>
 
@@ -280,7 +282,7 @@
         <li><p><strong>Size:</strong> Working students averaged 5.20 and non-working students averaged 7.00, a difference of 1.80 points on a 0–10 scale.</p></li>
         <li><p><strong>Belief:</strong> p = .020, below .05, so the difference is statistically significant.</p></li>
       </ol>
-      <p class="sig-plain"><strong>In plain words:</strong> Students with jobs rated their mental health about two points lower than students without jobs. That doesn't mean working causes it, because something else, like financial pressure, could affect both.</p>
+      <p class="sig-plain"><strong>In plain words:</strong> Students with jobs rated their mental health about two points lower than students without jobs. That doesn't mean working is the reason, since something else, like financial pressure, could affect both.</p>
 
       <h3>3. Do students who work sleep less?</h3>
       <p class="sig-meta">Independent-samples t-test · works (15) vs. doesn't work (14)</p>
@@ -299,7 +301,7 @@
         <li><p><strong>Size:</strong> For every 1-hour increase in coursework, sleep increases by an estimated 0.024 hours (about 1.4 minutes). The correlation (r = +0.38) shows a moderate relationship.</p></li>
         <li><p><strong>Belief:</strong> p = .043, below .05, so the association is statistically significant.</p></li>
       </ol>
-      <p class="sig-plain"><strong>In plain words:</strong> In this sample, more coursework went along with a little more sleep, not less. One doesn't drive the other.</p>
+      <p class="sig-plain"><strong>In plain words:</strong> In this sample, more coursework went along with a little more sleep, not less. That doesn't show that one affects the other.</p>
       <div class="limitations"><p><strong>Caution:</strong> This result depends on the two students who reported 70 and 75 coursework hours. Without them, p = .217 and the relationship is no longer significant.</p></div>
 
       <h3>5. Are students more affected by finances doing more coursework?</h3>
@@ -310,7 +312,7 @@
         <li><p><strong>Size:</strong> For every 1-point increase in financial impact (0–10), coursework increases by an estimated 2.05 hours. The correlation (r = +0.38) shows a moderate relationship.</p></li>
         <li><p><strong>Belief:</strong> p = .039, below .05, so the association is statistically significant.</p></li>
       </ol>
-      <p class="sig-plain"><strong>In plain words:</strong> Students who said finances affected them more also reported more coursework hours, but that doesn't mean money worries cause more coursework.</p>
+      <p class="sig-plain"><strong>In plain words:</strong> Students who said finances affected them more also reported more coursework hours, but that doesn't mean money worries are the reason for more coursework.</p>
       <div class="limitations"><p><strong>Caution:</strong> This result also depends on the 70- and 75-hour answers, and both of those students rated financial impact 10. Without them, p = .273 and the relationship is no longer significant.</p></div>
 
       <h3>6. Does mental health rating change with age?</h3>
